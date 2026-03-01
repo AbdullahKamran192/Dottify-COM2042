@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <ul style="border: 5px solid #ff0000;">
+        <li> <a href="{% url 'home_page' %}">Home </a> </li>
+
+        {% if user.is_authenticated %}
+            <li > <a href="">currently logged in as: {{ user.username }}</a></li>
+            <li > <a href="{% url 'logout' %}">Logout</a></li>
+        {% else %}
+            <li>Not logged in</li>
+            <li> <a href="{% url 'login' %}">Login</a></li>
+        {% endif %}
+    </ul>
+
+    <div style="border: 2px outset blue; background-color: lightblue; text-align: center;">
+        {% if messages %}
+        <ul class="messages">
+            {% for message in messages %}
+                <li {% if message.tags %}
+                class="{{ message.tags }}"
+                {% endif %} style="color: blue;">
+                {{ message }}
+            </li>
+            {% endfor %}
+        </ul>
+        {% endif %}
+    </div>
+    
+    <main>
+        {% block content %}
+        {% endblock %}
+    </main>
+</body>
+</html>

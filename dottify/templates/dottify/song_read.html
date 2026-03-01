@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block content %}
+    <h1>{% trans "Song Read Page" %}</h1>
+
+    <p>{% trans "Song title" %}:  {{ song.title }}</p>
+    <p>{% trans "Song length" %}: {{ song.length }}</p>
+    <p>{% trans "Song album name" %}: <a href="{% url 'album_read' pk=song.album_id %}">{{ parent_album.title }}</a></p>
+
+    <h2>{% trans "Comments" %}:</h2>
+
+    <ol type="1">
+        {% if comments %}
+            {% for comment in comments %}
+                <li style="padding: 2px;">{{ comment }} <br> {% trans "commented by" %}, {{ comment.owner.display_name }}</li>
+            {% endfor %}
+        {% else %}
+            <p>{% trans "This Song has no comments" %}</p>
+        {% endif %}
+    </ol>
+{% endblock %}

@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block content %}
+    <h1>{% trans "This is the DottifyUser and Playlist read page" %}</h1>
+
+    <h2>{% trans "Hello" %}, {{display_name}}</h2>
+
+    <h2> {{display_name}}'s {% trans "playlists"%}</h2>
+
+    <ol type="1">
+        {% for playlist, playlist_data in dottify_user_playlists_with_ratings %}
+            <li> {{playlist}}
+                <ul>
+                    <li>{% trans "Average rating of all time" %}: {{ playlist_data.all_time_average_rating}}</li>
+                    <li>{% trans "Recent rating average (last 60 days)" %}: {{ playlist_data.recent_rating_average}}</li>
+                </ul>
+                <p>{% trans "Playlist's songs" %}: </p>
+                <ol type="1">
+                    {% for song in playlist_data.playlist_songs %}
+                        <li>{{song}}</li>
+                    {% endfor %}
+                </ol>
+            </li>
+        {% endfor %}
+    </ol>
+
+
+{% endblock %}

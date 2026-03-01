@@ -1,0 +1,93 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block content %}
+    <h1>Home Page</h1>
+
+    {% if user.is_authenticated %}
+
+        {% if "Artist" not in user_groups and "DottifyAdmin" not in user_groups %}
+            <h2>Displaying only your own playlists</h2>
+
+            <ol type="1">
+                {% for playlist, ratings in user_playlists_with_ratings %}
+                    <li> {{playlist}}
+                        <ul>
+                            <li>Average rating of all time: {{ ratings.all_time_average_rating}}</li>
+                            <li>Recent rating average (last 60 days): {{ ratings.recent_rating_average}}</li>
+                        </ul>
+                    </li>
+                {% endfor %}
+            </ol>
+
+        {% endif %}
+
+        {% if "Artist" in user_groups %}
+            <h2> Displaying only your own albums </h2>
+            <ol type="1">
+                {% for album in albums %}
+                    <li> {{ album }} </li>
+                    <img style="width: 200px; height: 200px;" src="{{ album.cover_image.url }}" alt="img">
+                {% endfor %}
+            </ol>
+            <p>Total results found: {{albums|length}}</p>
+        {% endif %}
+
+        {% if "DottifyAdmin" in user_groups %}
+
+            <h2>All albums</h2>
+            <ol type="1">
+                {% for album in albums %}
+                    <li> {{ album }}</li>
+                    <img style="width: 200px; height: 200px;" src="{{ album.cover_image.url }}" alt="img">
+                {% endfor %}
+            </ol>
+            <p>Total results found: {{albums|length}}</p>
+
+            <h2>All songs</h2>
+            <ol type="1">
+                {% for song in songs %}
+                    <li> {{ song }}</li>
+                {% endfor %}
+            </ol>
+
+            <h2>All playlists</h2>
+
+            <ol type="1">
+                {% for playlist, ratings in all_playlists_with_ratings %}
+                    <li> {{playlist}}
+                        <ul>
+                            <li>Average rating of all time: {{ ratings.all_time_average_rating}}</li>
+                            <li>Recent rating average (last 60 days): {{ ratings.recent_rating_average}}</li>
+                        </ul>
+                    </li>
+                {% endfor %}
+            </ol>
+
+        {% endif %}
+
+    {% else %}
+        <h2>Albums</h2>
+        <ol type="1">
+            {% for album in albums %}
+                <li> {{ album }}</li>
+                <img style="width: 200px; height: 200px;" src="{{ album.cover_image.url }}" alt="img">
+            {% endfor %}
+        </ol>
+        <p>Total results found: {{albums|length}}</p>
+
+        <br>
+        <h2>Public Playlists</h2>
+
+        <ol type="1">
+            {% for playlist, ratings in public_playlists_with_ratings %}
+                <li> {{playlist}}
+                    <ul>
+                        <li>Average rating of all time: {{ ratings.all_time_average_rating}}</li>
+                        <li>Recent rating average (last 60 days): {{ ratings.recent_rating_average}}</li>
+                    </ul>
+                </li>
+            {% endfor %}
+        </ol>
+    {% endif %}
+{% endblock %}

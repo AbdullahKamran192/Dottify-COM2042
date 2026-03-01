@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block content %}
+    <h1>{% trans "This is the album read page" %}</h1>
+    <img style="width: 200px; height: 200px;" src="{{ album.cover_image.url }}" alt="img">
+    <p>You are reading the album, "{{album}}", released on {{album.release_date}} by {{album.artist_name}}. Retail price £{{album.retail_price}}</p>
+
+    <p>{% trans "Album's songs are listed below" %}</p>
+    <ol type="1">
+        {% for song in songs %}
+            <li>{{song}}</li>
+        {% endfor %}
+    </ol>
+{% endblock %}

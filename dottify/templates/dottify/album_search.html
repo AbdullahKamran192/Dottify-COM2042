@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block content %}
+    <h1>{% trans "List of albums titles containing the phrase" %} '{{ query }}'</h1>
+
+    <ol type="1">
+        {% for album in queried_albums %}
+        <li>{{ album }}</li>
+        <img style="width: 200px; height: 200px;" src="{{ album.cover_image.url }}" alt="img">
+        {% endfor %}
+    </ol>
+    
+    <p>{% trans "Total results found:" %} {{queried_albums|length}}</p>
+{% endblock %}
